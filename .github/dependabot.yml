@@ -5,6 +5,17 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    ignore:
+      # springBoot3/springBoot4 and springCloudAws3/springCloudAws4 are deliberately
+      # dual-tracked aliases of the same module in gradle/libs.versions.toml, pinned to
+      # different major lines on purpose. Dependabot resolves updates by module
+      # coordinate, not by catalog alias, so it cannot tell the two aliases apart and
+      # has repeatedly picked the wrong one to bump, collapsing the two tracks into
+      # each other (see #168, #170). Until Dependabot can disambiguate by alias, these
+      # modules are excluded here and must be bumped by hand (or via a tool that can
+      # key off the alias name, e.g. a Renovate custom regex manager).
+      - dependency-name: "org.springframework.boot:spring-boot-dependencies"
+      - dependency-name: "io.awspring.cloud:spring-cloud-aws-dependencies"
 
   - package-ecosystem: github-actions
     directory: "/"
