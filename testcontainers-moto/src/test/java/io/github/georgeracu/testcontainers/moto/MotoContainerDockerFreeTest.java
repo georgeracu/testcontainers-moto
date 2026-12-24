@@ -29,14 +29,14 @@ class MotoContainerDockerFreeTest {
 
   @Test
   void constructsSuccessfullyWithoutDockerDaemon() {
-    MotoContainer container = new MotoContainer("motoserver/moto:5.2.3");
+    MotoContainer container = new MotoContainer("motoserver/moto:5.2.7");
 
     assertThat(container).isNotNull();
   }
 
   @Test
   void returnsDefaultCredentialsAndRegion() {
-    MotoContainer container = new MotoContainer("motoserver/moto:5.2.3");
+    MotoContainer container = new MotoContainer("motoserver/moto:5.2.7");
 
     assertThat(container.getAccessKey()).isEqualTo("test");
     assertThat(container.getSecretKey()).isEqualTo("test");
@@ -45,7 +45,7 @@ class MotoContainerDockerFreeTest {
 
   @Test
   void configuresRegion() {
-    MotoContainer container = new MotoContainer("motoserver/moto:5.2.3").withRegion("eu-west-1");
+    MotoContainer container = new MotoContainer("motoserver/moto:5.2.7").withRegion("eu-west-1");
 
     assertThat(container.getRegion()).isEqualTo("eu-west-1");
   }
@@ -61,7 +61,7 @@ class MotoContainerDockerFreeTest {
             .uploadPartMinSize(1024)
             .build();
 
-    MotoContainer container = new MotoContainer("motoserver/moto:5.2.3").withS3Config(config);
+    MotoContainer container = new MotoContainer("motoserver/moto:5.2.7").withS3Config(config);
 
     assertThat(container.getEnvMap())
         .containsEntry("MOTO_S3_CUSTOM_ENDPOINTS", "http://localhost:8080")
@@ -75,7 +75,7 @@ class MotoContainerDockerFreeTest {
   void onlyConfiguresSetS3EnvVars() {
     S3Config config = S3Config.builder().defaultMaxKeys(50).build();
 
-    MotoContainer container = new MotoContainer("motoserver/moto:5.2.3").withS3Config(config);
+    MotoContainer container = new MotoContainer("motoserver/moto:5.2.7").withS3Config(config);
 
     assertThat(container.getEnvMap())
         .containsEntry("MOTO_S3_DEFAULT_MAX_KEYS", "50")
@@ -276,7 +276,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void appliesLambdaConfig() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3")
+        new MotoContainer("motoserver/moto:5.2.7")
             .withLambdaConfig(
                 LambdaConfig.builder()
                     .dataDir("/tmp/moto-lambda")
@@ -295,7 +295,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void onlyConfiguresSetLambdaEnvVars() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3").withLambdaConfig(LambdaConfig.builder().build());
+        new MotoContainer("motoserver/moto:5.2.7").withLambdaConfig(LambdaConfig.builder().build());
 
     assertThat(container.getEnvMap())
         .doesNotContainKey("MOTO_LAMBDA_DATA_DIR")
@@ -307,7 +307,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void appliesCognitoIdpConfig() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3")
+        new MotoContainer("motoserver/moto:5.2.7")
             .withCognitoIdpConfig(
                 CognitoIdpConfig.builder()
                     .userPoolIdStrategy("HASH")
@@ -324,7 +324,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void appliesIamConfig() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3")
+        new MotoContainer("motoserver/moto:5.2.7")
             .withIamConfig(
                 IamConfig.builder().initialNoAuthActionCount(3).loadManagedPolicies(true).build());
 
@@ -336,7 +336,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void onlyConfiguresSetIamEnvVars() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3").withIamConfig(IamConfig.builder().build());
+        new MotoContainer("motoserver/moto:5.2.7").withIamConfig(IamConfig.builder().build());
 
     assertThat(container.getEnvMap())
         .doesNotContainKey("INITIAL_NO_AUTH_ACTION_COUNT")
@@ -346,7 +346,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void onlyConfiguresSetCognitoIdpEnvVars() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3")
+        new MotoContainer("motoserver/moto:5.2.7")
             .withCognitoIdpConfig(CognitoIdpConfig.builder().build());
 
     assertThat(container.getEnvMap())
@@ -358,7 +358,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void appliesEc2Config() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3")
+        new MotoContainer("motoserver/moto:5.2.7")
             .withEc2Config(
                 Ec2Config.builder()
                     .enableInstanceTypeValidation(true)
@@ -377,7 +377,7 @@ class MotoContainerDockerFreeTest {
   @Test
   void onlyConfiguresSetEc2EnvVars() {
     MotoContainer container =
-        new MotoContainer("motoserver/moto:5.2.3").withEc2Config(Ec2Config.builder().build());
+        new MotoContainer("motoserver/moto:5.2.7").withEc2Config(Ec2Config.builder().build());
 
     assertThat(container.getEnvMap())
         .doesNotContainKey("MOTO_EC2_ENABLE_INSTANCE_TYPE_VALIDATION")
@@ -387,7 +387,7 @@ class MotoContainerDockerFreeTest {
   }
 
   private MotoContainer containerAt(URI endpoint) {
-    return new EndpointOverrideContainer("motoserver/moto:5.2.3", endpoint);
+    return new EndpointOverrideContainer("motoserver/moto:5.2.7", endpoint);
   }
 
   private static final class EndpointOverrideContainer extends MotoContainer {

@@ -22,7 +22,7 @@ class MotoContainerTest {
 
   @Container
   static final MotoContainer moto =
-      new MotoContainer("motoserver/moto:5.2.3").withRegion("eu-west-1");
+      new MotoContainer("motoserver/moto:5.2.7").withRegion("eu-west-1");
 
   private static IamClient iam() {
     return IamClient.builder()
@@ -124,7 +124,7 @@ class MotoContainerTest {
   @Test
   void getEndpointWithoutCacheFallback() {
     MotoContainer mockMoto =
-        new MotoContainer("motoserver/moto:5.2.3") {
+        new MotoContainer("motoserver/moto:5.2.7") {
           @Override
           public String getHost() {
             return "localhost";
