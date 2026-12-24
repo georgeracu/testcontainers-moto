@@ -71,7 +71,7 @@ testImplementation("io.github.georgeracu:testcontainers-moto:0.7.1")
 class QuickStartTest {
 
     @Container
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 
     @Test
     void talksToMoto() {
@@ -137,7 +137,7 @@ classpath; `spring-boot-testcontainers-moto` does not bundle or pin it.
 class S3Test {
 
     @Container
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 
     @Test
     void createsBucket() {
@@ -171,7 +171,7 @@ Moto configures certain S3 behaviors via environment variables. You can set thes
 
 ```java
 @Container
-static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3")
+static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7")
         .withS3Config(S3Config.builder()
                 .defaultMaxKeys(10)
                 .ignoreSubdomainBucketname(true)
@@ -186,7 +186,7 @@ Moto exposes environment variables to optionally validate instance types, key pa
 
 ```java
 @Container
-static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3")
+static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7")
         .withEc2Config(Ec2Config.builder()
                 .enableInstanceTypeValidation(true)
                 .enableKeypairValidation(true)
@@ -203,7 +203,7 @@ Moto configures certain Lambda behaviours via environment variables, such as ima
 
 ```java
 @Container
-static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3")
+static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7")
         .withLambdaConfig(LambdaConfig.builder()
                 .stubEcr(true)
                 .defaultContainerRegistry("registry.example.com")
@@ -218,7 +218,7 @@ Moto configures certain Cognito IDP behaviours via environment variables, such a
 
 ```java
 @Container
-static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3")
+static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7")
         .withCognitoIdpConfig(CognitoIdpConfig.builder()
                 .userPoolIdStrategy("HASH")
                 .userPoolClientIdStrategy("HASH")
@@ -234,7 +234,7 @@ Moto configures certain IAM behaviours via environment variables, such as manage
 
 ```java
 @Container
-static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3")
+static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7")
         .withIamConfig(IamConfig.builder()
                 .initialNoAuthActionCount(3)
                 .loadManagedPolicies(true)
@@ -254,7 +254,7 @@ container can safely serve a whole test class:
 class S3Test {
 
     @Container
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 
     @BeforeEach
     void resetMoto() {
@@ -291,7 +291,7 @@ shared base class:
 ```java
 abstract class MotoTestBase {
     @Container
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 }
 
 class S3Test extends MotoTestBase { /* ... */ }
@@ -310,7 +310,7 @@ extension callback:
 
 ```java
 abstract class MotoTestBase {
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 
     static {
         moto.start();
@@ -327,10 +327,10 @@ share a `MotoContainer` or serialize them with a `@ResourceLock`/`@Execution(Exe
 
 ### Pinning an image tag
 
-Always pin an explicit Moto image tag (`motoserver/moto:5.2.3`, not `motoserver/moto:latest`)
+Always pin an explicit Moto image tag (`motoserver/moto:5.2.7`, not `motoserver/moto:latest`)
 so a Moto release upgrade can't silently change behaviour under your tests. Check
 [Moto's Docker Hub tags](https://hub.docker.com/r/motoserver/moto/tags) for available
-versions; this project's own tests are pinned to `5.2.3`.
+versions; this project's own tests are pinned to `5.2.7`.
 
 ## `spring-boot-testcontainers-moto`
 
@@ -343,7 +343,7 @@ class S3IntegrationTest {
 
     @Container
     @ServiceConnection
-    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.3");
+    static final MotoContainer moto = new MotoContainer("motoserver/moto:5.2.7");
 
     @Autowired
     private S3Client s3Client;
@@ -435,7 +435,7 @@ Versions this project is built and tested against (see
 | AWS SDK for Java v2 | 2.32.25 |
 | Spring Boot | 3.5.5 |
 | Spring Cloud AWS | 3.4.0 |
-| Moto (tested image tag) | `motoserver/moto:5.2.3` |
+| Moto (tested image tag) | `motoserver/moto:5.2.7` |
 
 ## Building locally
 
